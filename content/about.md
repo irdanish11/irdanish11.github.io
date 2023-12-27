@@ -1,22 +1,48 @@
 ---
 title: "About"
-description: "Irfan Danish: AI & MLOps engineer who takes ML and LLM systems from prototype to production."
+description: "Irfan Danish: AI & MLOps engineer who takes ML and LLM systems from prototype to production, and then owns them."
 ShowToc: false
 ShowReadingTime: false
 ShowBreadCrumbs: false
 ---
 
-I'm an AI and MLOps engineer based in Islamabad, Pakistan. Since 2019 I've worked remotely with teams in Australia and the UK, taking machine-learning and LLM systems from prototype to production and then owning them: the serving, the platform, the pipelines, the cloud, the cost and the reliability.
+I'm an AI and MLOps engineer based in Islamabad, Pakistan. I take machine-learning and LLM systems from prototype to production, and then I own them: the serving, the platform, the pipelines, the cloud, the cost and the reliability. Since 2019 I've done that remotely, with teams in Australia and the UK.
+
+I like the part of ML that happens after the notebook. A model that scores well offline is the start of the job. Making it answer in milliseconds, retrain itself every week, bill correctly, survive a bad deploy and cost less next quarter is where most of my work has been.
 
 ## What I work on
 
-- **LLM agents in production.** Multi-tenant agent platforms with LangGraph and the Model Context Protocol (MCP), multi-agent orchestration, voice agents, and the unglamorous parts that make them work at scale: streaming latency, token metering, billing correctness and load-tested performance.
-- **ML platforms.** Training-to-serving platforms on AWS SageMaker with model registries, promotion gates, rollback, and bias and drift monitoring. GPU model serving on AWS and Azure.
-- **Cloud and delivery.** Terraform at multi-account scale, CI/CD that whole engineering teams adopt, and keyless access with SSO and GitHub OIDC.
+- **LLM agents in production.** Multi-tenant agent platforms built on LangGraph and the Model Context Protocol (MCP): multi-agent orchestration, voice agents, and the unglamorous parts that make them hold up under load, like streaming latency, token metering, billing correctness and load-tested performance. → [Making an AI agent platform fast, correct and billable](/work/agent-platform-performance/)
+- **ML platforms.** Training-to-serving platforms on AWS SageMaker, with model registries, promotion gates, rollback, and bias and drift monitoring. GPU model serving on AWS and Azure. → [Responsible-AI MLOps on SageMaker](/work/responsible-ai-mlops-sagemaker/)
+- **Cloud and delivery.** Terraform at multi-account scale, CI/CD that whole engineering teams adopt, and keyless access with SSO and GitHub OIDC. → [A build engine a whole company adopted](/work/change-aware-cicd-keyless-oidc/)
 
 ## How I got here
 
-I studied electronics engineering, starting at the hardware level with microcontroller firmware, Verilog and sensors. I taught myself deep learning in 2018 and shipped my final-year project as an Urdu-language virtual assistant: intent routing to tools, a seq2seq fallback model and a REST API on AWS. Freelance ML work on Upwork followed, which grew into QARD, a small AI agency I founded and ran. Then came a role as the sole ML engineer at a proptech SaaS and MLOps leadership at a responsible-AI company. Most recently I've focused on LLM agent platforms. Along the way I completed an MS in Data Science at FAST-NUCES.
+**Electronics first (2015–2019).** I studied electronics engineering at COMSATS University Islamabad. I started at the hardware level: microcontroller firmware for an ultrasonic collision-warning system, and Verilog on an FPGA. That's still how I think about deployment: latency, memory and what the hardware is actually doing.
+
+**Teaching myself deep learning (2018–2019).** I picked up deep learning on my own in 2018, then built my final-year project around it: Batooni, an Urdu-language virtual assistant. An intent router handled weather, time, poetry and FAQs, a seq2seq model with attention handled everything else, and the whole thing shipped as a web app and a REST API on AWS. → [batooni-seq2seq](https://github.com/irdanish11/batooni-seq2seq)
+
+**Freelancing, then an agency (2019–2023).** My first Upwork contract was in September 2019. Personally I completed 53 jobs, with 42 client reviews: computer vision, video analytics, medical imaging and research reproductions. In 2020 I founded QARD, a small AI agency on Upwork that ran 55 contracts with a team of up to seven. I also wrote a reinforcement-learning course for an e-learning company. → [djscc-for-wireless-image-transmission](https://github.com/irdanish11/djscc-for-wireless-image-transmission)
+
+**The only ML engineer (2019–2022).** At Urbanise, a facilities-management SaaS, I was the sole machine-learning engineer. I took five NLP products to production on AWS SageMaker and built the pipeline that retrained the core models every week without anyone touching it. I also moved sentence completion into the TensorFlow graph, beam search included, which took it from seconds to tens of milliseconds in development. → [Teaching a multi-tenant NLP platform to retrain itself](/work/multi-tenant-nlp-weekly-retraining/) · [Beam search inside a TensorFlow graph](/writing/beam-search-inside-tensorflow-graph/)
+
+**A master's alongside (2020–2023).** I completed an MS in Data Science at FAST-NUCES, Islamabad. Highlights include a GraphSAGE recommender with a depth ablation, and streaming pipelines with Kafka and Spark. → [graph-recommend](https://github.com/irdanish11/graph-recommend)
+
+**Leading MLOps (2022–2026).** At Trilateral Research, a responsible-AI company in the UK, I led MLOps and cloud platforms. That included a SageMaker platform with bias and drift monitoring for a police safeguarding model, a build engine that 19 engineers adopted across 14 repositories, keyless access for people and pipelines in place of stored AWS keys, and mentoring data scientists and engineers on getting their work into production.
+
+**LLM agent platforms.** Most recently I've worked on multi-tenant platforms for LLM agents: moving an agent runtime onto LangGraph, making a Python backend truly asynchronous, and getting the billing and tenant isolation right. → [Making an AI agent platform fast, correct and billable](/work/agent-platform-performance/)
+
+## How I work
+
+- **Measure before changing anything.** A pinned load profile or a reproducible test turns "it feels faster" into a number I can defend, and I say how every number was measured.
+- **Own it end to end.** I'd rather run a system than hand it over. The interesting problems are usually in production, not in the training script.
+- **Make the safe path the easy one.** Tools spread when using them is simpler than not using them. One YAML file to onboard a service beats a policy document.
+- **Write it down.** Design docs and decision logs, so that the next person, often me six months later, knows why something is the way it is.
+- **Be candid about what went wrong.** Every case study on this site includes a mistake or a limitation. That's usually where the lesson is.
+
+## Beyond the day job
+
+I write about the engineering behind the systems I've built, in the [case studies](/work/) and the [writing](/writing/) section. I keep my own tools in the open too, such as [parchix](https://github.com/irdanish11/parchix), the scripts that set up my Arch Linux workstations for development and ML. I speak English and Urdu.
 
 ## Contact
 
