@@ -87,6 +87,6 @@ Weight initialization is not strictly a hyperparameter, but it matters as much a
 
 Initializing the parameters randomly from a standard normal distribution is valid, but it can lead to vanishing gradients (the gradient values become so small that the model stops learning or learns very slowly) or exploding gradients (the algorithm gives the weights an excessively high importance).
 
-That's all for today's post. [In the next story](https://medium.com/towards-artificial-intelligence/introduction-to-neural-networks-and-their-key-elements-part-c-activation-functions-layers-ea8c915a9d9), we'll take a deep look at [Activation Functions](https://medium.com/towards-artificial-intelligence/introduction-to-neural-networks-and-their-key-elements-part-c-activation-functions-layers-ea8c915a9d9) and their role in a deep neural network. Until then, enjoy deep learning!
+That's all for today's post. In the next story, we'll take a deep look at Activation Functions and their role in a deep neural network. Until then, enjoy deep learning!
 
 To see my work you can follow me on [GitHub](https://github.com/irdanish11).
