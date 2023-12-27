@@ -1,0 +1,27 @@
+{{- /* Overrides PaperMod's post_nav_links.html, which labelled the newer post "Prev" and the
+       older one "Next". Posts are sorted oldest first and indexed explicitly, so "Prev" is
+       always the post published before this one and "Next" the one published after it. */ -}}
+{{- $pages := (where site.RegularPages "Type" "in" site.Params.mainSections).ByDate }}
+{{- if and (gt (len $pages) 1) (in $pages .) }}
+{{- $current := . }}
+{{- $i := 0 }}
+{{- range $k, $p := $pages }}{{ if eq $p $current }}{{ $i = $k }}{{ end }}{{ end }}
+<nav class="paginav">
+  {{- if gt $i 0 }}
+  {{- with index $pages (sub $i 1) }}
+  <a class="prev" href="{{ .Permalink }}">
+    <span class="title">« {{ i18n "prev_page" }}</span>
+    <span>{{- .Name -}}</span>
+  </a>
+  {{- end }}
+  {{- end }}
+  {{- if lt (add $i 1) (len $pages) }}
+  {{- with index $pages (add $i 1) }}
+  <a class="next" href="{{ .Permalink }}">
+    <span class="title">{{ i18n "next_page" }} »</span>
+    <span>{{- .Name -}}</span>
+  </a>
+  {{- end }}
+  {{- end }}
+</nav>
+{{- end }}
