@@ -1,0 +1,80 @@
+# Home-page content. Edit here, not in the templates.
+
+headline: "AI & MLOps Engineer: LLM agents and ML platforms in production"
+identity: >-
+  I take ML and LLM systems from prototype to production and own them: serving, platforms,
+  pipelines, cloud, cost and reliability. 7+ years across AWS and Azure, covering computer vision,
+  NLP and agentic AI.
+location: "Islamabad, Pakistan · working remotely with teams in Australia and the UK since 2019"
+
+chips:
+  - "Event-loop lag 1,975 ms → 2 ms (load tests)"
+  - "CI/CD engine adopted by 14 repos"
+  - "Sole ML engineer → 5 ML products live"
+
+experience:
+  - org: "Trilateral Research"
+    title_param: "trilateralTitle"   # value lives in hugo.toml [params]
+    where: "Remote (UK)"
+    dates: "Oct 2022 – Oct 2026"
+    summary: >-
+      Owned MLOps, DevOps and cloud platforms for a responsible-AI company's products on AWS:
+      a SageMaker MLOps platform with bias and drift monitoring, a change-aware CI/CD engine
+      adopted by 14 repos and 19 engineers, a versioned Terraform module library and keyless
+      SSO/OIDC delivery.
+  - org: "Urbanise"
+    title: "Machine Learning Engineer"
+    where: "Remote (Australia)"
+    dates: "Mar 2019 – Sep 2022"
+    summary: >-
+      Sole ML engineer for a multi-tenant facilities-management SaaS. Took five NLP products to
+      production on AWS SageMaker with weekly automated retraining, including seq2seq autocomplete
+      with beam search inside the TensorFlow graph.
+  - org: "QARD (Upwork agency)"
+    title: "Founder & Freelance ML Engineer"
+    where: "Remote, part-time"
+    dates: "Sep 2019 – Feb 2023"
+    summary: >-
+      Founded and ran an Upwork AI agency: 55 contracts and a team of up to 7. Personally
+      delivered 53 jobs (42 client reviews) in computer vision, video analytics and edge-to-cloud
+      deployment.
+
+opensource:
+  - name: "DJSCC-for-Wireless-Image-Transmission"
+    url: "https://github.com/irdanish11/DJSCC-for-Wireless-Image-Transmission"
+    stars: "95★"
+    summary: "Reproduction of deep joint source-channel coding for wireless image transmission (TensorFlow/Keras)."
+
+skills:
+  - Python
+  - Large Language Models
+  - LangGraph
+  - Model Context Protocol (MCP)
+  - RAG
+  - FastAPI
+  - asyncio
+  - LLMOps
+  - MLOps
+  - Amazon SageMaker
+  - Model Monitoring
+  - PyTorch
+  - TensorFlow
+  - Computer Vision
+  - NLP
+  - AWS
+  - Microsoft Azure
+  - Terraform
+  - GitHub Actions
+  - Docker
+  - Kubernetes (AKS)
+  - Azure Cosmos DB
+  - PostgreSQL
+  - Redis
+
+education:
+  - degree: "MS Data Science"
+    school: "FAST-NUCES, Islamabad"
+    dates: "2020 – 2023"
+  - degree: "BS Electronics Engineering"
+    school: "COMSATS University Islamabad"
+    dates: "2015 – 2019"

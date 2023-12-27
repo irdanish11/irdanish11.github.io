@@ -1,0 +1,75 @@
+baseURL = "https://irfandanish.com/"
+locale = "en-gb"
+title = "Irfan Danish"
+theme = "PaperMod"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[params]
+  env = "production"
+  description = "AI & MLOps Engineer: LLM agents and ML platforms in production."
+  keywords = ["AI Engineer", "MLOps", "LLMOps", "LLM agents", "LangGraph", "MCP", "AWS", "Azure", "Terraform"]
+  author = "Irfan Danish"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowToc = true
+  TocOpen = false
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowPostNavLinks = true
+  ShowRssButtonInSectionTermList = true
+  disableSpecial1stPost = true
+
+  # Single place to change the Trilateral job title.
+  trilateralTitle = "Lead MLOps Engineer"
+
+  [params.assets]
+    favicon = "favicon.svg"
+    favicon16x16 = "favicon-16x16.png"
+    favicon32x32 = "favicon-32x32.png"
+    apple_touch_icon = "apple-touch-icon.png"
+    safari_pinned_tab = "favicon.svg"
+
+  [params.label]
+    text = "Irfan Danish"
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/irdanish11"
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/irdanish/"
+  [[params.socialIcons]]
+    name = "email"
+    url = "mailto:irdanish11@gmail.com"
+
+[[menu.main]]
+  identifier = "work"
+  name = "Work"
+  url = "/work/"
+  weight = 10
+[[menu.main]]
+  identifier = "writing"
+  name = "Writing"
+  url = "/writing/"
+  weight = 20
+[[menu.main]]
+  identifier = "about"
+  name = "About"
+  url = "/about/"
+  weight = 30
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.highlight]
+  noClasses = false
+
+[sitemap]
+  changeFreq = "monthly"

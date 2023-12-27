@@ -1,0 +1,96 @@
+{{- define "main" }}
+{{- $p := hugo.Data.profile }}
+
+<section class="hero" aria-labelledby="hero-title">
+  <h1 id="hero-title">{{ site.Title }}</h1>
+  <p class="hero-headline">{{ $p.headline }}</p>
+  <p class="hero-identity">{{ $p.identity }}</p>
+  <ul class="chips" aria-label="Selected results">
+    {{- range $p.chips }}
+    <li class="chip">{{ . }}</li>
+    {{- end }}
+  </ul>
+  <div class="hero-actions">
+    <a class="button primary" href="{{ "work/" | relURL }}">See my work</a>
+    {{- range site.Params.socialIcons }}
+    <a class="button" href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} target="_blank" rel="noopener noreferrer me"{{ end }}>{{ if eq .name "email" }}Email{{ else if eq .name "linkedin" }}LinkedIn{{ else if eq .name "github" }}GitHub{{ else }}{{ .name | title }}{{ end }}</a>
+    {{- end }}
+  </div>
+  <p class="hero-location">{{ $p.location }}</p>
+</section>
+
+<section class="home-section" aria-labelledby="work-title">
+  <h2 id="work-title">Selected work</h2>
+  {{- $work := where site.RegularPages "Section" "work" }}
+  {{- with $work }}
+  <div class="cards">
+    {{- range .ByWeight }}
+    <article class="card">
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      {{- with .Description }}<p>{{ . }}</p>{{ end }}
+      {{- with .Params.results }}
+      <ul class="card-results">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      {{- end }}
+      {{- with .Params.stack }}
+      <ul class="tags" aria-label="Stack">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      {{- end }}
+    </article>
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="empty-state">Case studies are on the way: production LLM agent platforms, MLOps on SageMaker,
+    CI/CD and keyless cloud delivery, and computer-vision serving. Meanwhile, see
+    <a href="https://github.com/irdanish11" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  {{- end }}
+</section>
+
+<section class="home-section" aria-labelledby="exp-title">
+  <h2 id="exp-title">Experience</h2>
+  <ol class="timeline">
+    {{- range $p.experience }}
+    {{- $title := .title }}
+    {{- with .title_param }}{{ $title = site.Param . }}{{ end }}
+    <li>
+      <div class="timeline-head">
+        <h3>{{ $title }} · {{ .org }}</h3>
+        <span class="timeline-meta">{{ .where }} · {{ .dates }}</span>
+      </div>
+      <p>{{ .summary }}</p>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+
+<section class="home-section" aria-labelledby="oss-title">
+  <h2 id="oss-title">Open source</h2>
+  <ul class="oss">
+    {{- range $p.opensource }}
+    <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+      {{- with .stars }} <span class="stars">{{ . }}</span>{{ end }}<br>
+      <span>{{ .summary }}</span></li>
+    {{- end }}
+  </ul>
+</section>
+
+<section class="home-section" aria-labelledby="skills-title">
+  <h2 id="skills-title">Skills</h2>
+  <ul class="tags">
+    {{- range $p.skills }}<li>{{ . }}</li>{{ end }}
+  </ul>
+</section>
+
+<section class="home-section" aria-labelledby="edu-title">
+  <h2 id="edu-title">Education</h2>
+  <ul class="edu">
+    {{- range $p.education }}
+    <li><strong>{{ .degree }}</strong>, {{ .school }} <span class="timeline-meta">{{ .dates }}</span></li>
+    {{- end }}
+  </ul>
+</section>
+
+<section class="home-section" aria-labelledby="contact-title">
+  <h2 id="contact-title">Contact</h2>
+  <p>The quickest way to reach me is email. I'm also on LinkedIn and GitHub.</p>
+  {{ partial "social_icons.html" (dict "align" "left") }}
+</section>
+{{- end }}

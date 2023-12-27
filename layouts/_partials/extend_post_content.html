@@ -1,0 +1,10 @@
+{{- /* Loads Mermaid only on pages that contain a ```mermaid block (set by the render hook).
+       Lives here, not in extend_footer.html, because PaperMod caches the footer per layout. */ -}}
+{{- if .Store.Get "hasMermaid" }}
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  const t = document.documentElement.dataset.theme;
+  const dark = t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  mermaid.initialize({ startOnLoad: true, theme: dark ? "dark" : "default", securityLevel: "strict" });
+</script>
+{{- end }}
