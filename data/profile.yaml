@@ -40,8 +40,8 @@ experience:
       deployment.
 
 opensource:
-  - name: "DJSCC-for-Wireless-Image-Transmission"
-    url: "https://github.com/irdanish11/DJSCC-for-Wireless-Image-Transmission"
+  - name: "djscc-for-wireless-image-transmission"
+    url: "https://github.com/irdanish11/djscc-for-wireless-image-transmission"
     stars: "95★"
     summary: "Reproduction of deep joint source-channel coding for wireless image transmission (TensorFlow/Keras)."
   - name: "AnomalyEventDetection"
@@ -50,6 +50,7 @@ opensource:
     summary: "Unsupervised ConvLSTM autoencoder for spotting anomalous events in crowd video, with a demo (TensorFlow/Keras)."
   - name: "graph-recommend"
     url: "https://github.com/irdanish11/graph-recommend"
+    stars: "4★"
     summary: "GraphSAGE link-prediction recommender on Amazon review data, with a depth ablation from 1 to 9 layers (DGL, PyTorch). MS project."
   - name: "parchix"
     url: "https://github.com/irdanish11/parchix"
