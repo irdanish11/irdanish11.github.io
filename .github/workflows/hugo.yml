@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild so GitHub star counts on the home page stay fresh.
+  schedule:
+    - cron: "17 3 * * *"
 
 permissions:
   contents: read
@@ -46,6 +49,8 @@ jobs:
       - name: Build
         env:
           HUGO_ENVIRONMENT: production
+          # Read-only token for the GitHub API (star counts); avoids the unauthenticated rate limit.
+          HUGO_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - name: Upload artifact

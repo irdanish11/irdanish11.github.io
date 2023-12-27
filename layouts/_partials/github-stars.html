@@ -1,0 +1,22 @@
+{{- /* Star count for an open-source entry from data/profile.yaml.
+       Fetched from the GitHub API at build time; the scheduled workflow rebuilds daily,
+       so counts are at most a day old. Falls back to the entry's static "stars" value
+       if the API can't be reached. Returns a number as a string, or "" when there are none.
+       Set HUGO_GITHUB_TOKEN to raise the API rate limit (the workflow passes GITHUB_TOKEN). */ -}}
+{{- $fallback := replace (.stars | default "") "★" "" | strings.TrimSpace }}
+{{- $count := $fallback }}
+{{- $repo := strings.TrimPrefix "https://github.com/" (strings.TrimSuffix "/" .url) }}
+{{- if and $repo (ne $repo .url) }}
+  {{- $headers := dict "Accept" "application/vnd.github+json" "User-Agent" "irfandanish.com-site-build" }}
+  {{- with getenv "HUGO_GITHUB_TOKEN" }}{{ $headers = merge $headers (dict "Authorization" (printf "Bearer %s" .)) }}{{ end }}
+  {{- $url := printf "https://api.github.com/repos/%s" $repo }}
+  {{- with try (resources.GetRemote $url (dict "headers" $headers)) }}
+    {{- with .Err }}
+      {{- warnf "github-stars: %s: %s (using fallback %q)" $repo . $fallback }}
+    {{- else with .Value }}
+      {{- with (. | transform.Unmarshal).stargazers_count }}{{ $count = string . }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- if eq $count "0" }}{{ $count = "" }}{{ end }}
+{{- return $count }}

@@ -72,9 +72,10 @@
   <h2 id="oss-title">Open source</h2>
   <ul class="entries">
     {{- range $p.opensource }}
+    {{- $stars := partial "github-stars.html" . }}
     <li>
       <a class="entry-title" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
-      {{- with .stars }} <span class="entry-date">{{ . }}</span>{{ end }}
+      {{- with $stars }} <span class="entry-date" title="GitHub stars">{{ . }}★</span>{{ end }}
       <p class="entry-desc">{{ .summary }}</p>
     </li>
     {{- end }}

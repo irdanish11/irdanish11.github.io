@@ -73,3 +73,8 @@ disableKinds = ["taxonomy", "term"]
 
 [sitemap]
   changeFreq = "monthly"
+
+# Remote fetches (GitHub star counts) are cached for at most 6 hours locally.
+[caches.getresource]
+  dir = ":cacheDir/:project"
+  maxAge = "6h"
