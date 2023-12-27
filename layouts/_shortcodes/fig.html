@@ -1,0 +1,21 @@
+{{- /* Figure with label, title, lead, image (page resource) and takeaway note.
+  Usage: {{< fig n="1" src="fig-1.svg" title="…" lead="…" alt="…" note="…" wide="true" >}} */ -}}
+{{- $src := .Get "src" -}}
+{{- $img := .Page.Resources.Get $src -}}
+{{- if not $img }}{{ errorf "fig: resource %q not found in %s" $src .Page.File.Path }}{{ end -}}
+<figure class="fig{{ if eq (.Get "wide") "true" }} wide{{ end }}">
+  <div class="fig-head">
+    <div class="fig-label">Figure {{ .Get "n" }}</div>
+    {{- with .Get "title" }}<div class="fig-title">{{ . }}</div>{{ end }}
+    {{- with .Get "lead" }}<div class="fig-lead">{{ . }}</div>{{ end }}
+  </div>
+  <div class="fig-frame">
+    {{- if eq $img.MediaType.SubType "svg" }}
+    {{- /* Inline SVG so diagrams use the page's web font and stay crisp. */}}
+    {{ $img.Content | safeHTML }}
+    {{- else }}
+    <img src="{{ $img.RelPermalink }}" alt="{{ .Get "alt" }}" loading="lazy" decoding="async">
+    {{- end }}
+  </div>
+  {{- with .Get "note" }}<figcaption class="fig-note">{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
