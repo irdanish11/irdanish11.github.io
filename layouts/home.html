@@ -7,7 +7,11 @@
   <p class="hero-identity">{{ $p.identity }}</p>
   <ul class="chips" aria-label="Selected results">
     {{- range $p.chips }}
+    {{- if reflect.IsMap . }}
+    <li class="chip">{{ with .url }}<a href="{{ . | relURL }}">{{ end }}{{ .text }}{{ with .url }}</a>{{ end }}</li>
+    {{- else }}
     <li class="chip">{{ . }}</li>
+    {{- end }}
     {{- end }}
   </ul>
   <div class="hero-actions">

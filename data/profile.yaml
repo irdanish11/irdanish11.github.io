@@ -8,9 +8,12 @@ identity: >-
 location: "Islamabad, Pakistan · working remotely with teams in Australia and the UK since 2019"
 
 chips:
-  - "Event-loop lag 1,975 ms → 2 ms (load tests)"
-  - "CI/CD engine adopted by 14 repos"
-  - "Sole ML engineer → 5 ML products live"
+  - text: "Event-loop lag 1,975 ms → 2 ms (load tests)"
+    url: "work/agent-platform-performance/"
+  - text: "CI/CD engine adopted by 14 repos"
+    url: "work/change-aware-cicd-keyless-oidc/"
+  - text: "Sole ML engineer → 5 ML products live"
+    url: "work/multi-tenant-nlp-weekly-retraining/"
 
 experience:
   - org: "Trilateral Research"
