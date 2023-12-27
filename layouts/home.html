@@ -1,100 +1,101 @@
 {{- define "main" }}
 {{- $p := hugo.Data.profile }}
 
-<section class="hero" aria-labelledby="hero-title">
-  <h1 id="hero-title">{{ site.Title }}</h1>
-  <p class="hero-headline">{{ $p.headline }}</p>
-  <p class="hero-identity">{{ $p.identity }}</p>
-  <ul class="chips" aria-label="Selected results">
-    {{- range $p.chips }}
-    {{- if reflect.IsMap . }}
-    <li class="chip">{{ with .url }}<a href="{{ . | relURL }}">{{ end }}{{ .text }}{{ with .url }}</a>{{ end }}</li>
-    {{- else }}
-    <li class="chip">{{ . }}</li>
-    {{- end }}
-    {{- end }}
-  </ul>
-  <div class="hero-actions">
-    <a class="button primary" href="{{ "work/" | relURL }}">See my work</a>
-    {{- range site.Params.socialIcons }}
-    <a class="button" href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} target="_blank" rel="noopener noreferrer me"{{ end }}>{{ if eq .name "email" }}Email{{ else if eq .name "linkedin" }}LinkedIn{{ else if eq .name "github" }}GitHub{{ else }}{{ .name | title }}{{ end }}</a>
-    {{- end }}
+<section class="intro" aria-labelledby="intro-name">
+  {{- with $p.photo }}
+  <img class="intro-photo" src="{{ . | relURL }}" alt="Portrait of {{ site.Title }}" width="200" height="200">
+  {{- end }}
+  <div class="intro-text">
+    <h1 id="intro-name">{{ site.Title }}</h1>
+    {{- with $p.tagline }}<p class="intro-tagline">{{ . }}</p>{{ end }}
+    <p class="intro-bio">{{ $p.identity }}</p>
+    <p class="intro-meta">{{ $p.location }}</p>
+    <p class="intro-links">
+      {{- range $i, $s := site.Params.socialIcons }}
+      {{- if $i }} · {{ end }}
+      <a href="{{ $s.url }}"{{ if not (hasPrefix $s.url "mailto:") }} target="_blank" rel="noopener noreferrer me"{{ end }}>{{ if eq $s.name "email" }}Email{{ else if eq $s.name "linkedin" }}LinkedIn{{ else if eq $s.name "github" }}GitHub{{ else }}{{ $s.name | title }}{{ end }}</a>
+      {{- end }}
+    </p>
   </div>
-  <p class="hero-location">{{ $p.location }}</p>
 </section>
 
-<section class="home-section" aria-labelledby="work-title">
-  <h2 id="work-title">Selected work</h2>
+<section class="home-block" aria-labelledby="work-title">
+  <h2 id="work-title">Work</h2>
   {{- $work := where site.RegularPages "Section" "work" }}
   {{- with $work }}
-  <div class="cards">
+  <ul class="entries">
     {{- range .ByWeight }}
-    <article class="card">
-      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-      {{- with .Description }}<p>{{ . }}</p>{{ end }}
-      {{- with .Params.results }}
-      <ul class="card-results">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
-      {{- end }}
-      {{- with .Params.stack }}
-      <ul class="tags" aria-label="Stack">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
-      {{- end }}
-    </article>
+    <li>
+      <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- with .Description }}<p class="entry-desc">{{ . }}</p>{{ end }}
+    </li>
     {{- end }}
-  </div>
+  </ul>
   {{- else }}
-  <p class="empty-state">Case studies are on the way: production LLM agent platforms, MLOps on SageMaker,
-    CI/CD and keyless cloud delivery, and computer-vision serving. Meanwhile, see
-    <a href="https://github.com/irdanish11" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  <p class="entry-desc">Case studies coming soon.</p>
   {{- end }}
 </section>
 
-<section class="home-section" aria-labelledby="exp-title">
+<section class="home-block" aria-labelledby="writing-title">
+  <h2 id="writing-title">Writing</h2>
+  {{- $posts := where site.RegularPages "Section" "writing" }}
+  {{- with $posts }}
+  <ul class="entries">
+    {{- range .ByDate.Reverse }}
+    <li>
+      <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="entry-date">{{ .Date.Format "Jan 2006" }}</span>
+      {{- with .Description }}<p class="entry-desc">{{ . }}</p>{{ end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="entry-desc">Engineering notes on LLM systems, MLOps and cloud platforms. First posts coming soon.</p>
+  {{- end }}
+</section>
+
+<section class="home-block" aria-labelledby="exp-title">
   <h2 id="exp-title">Experience</h2>
-  <ol class="timeline">
+  <ul class="entries">
     {{- range $p.experience }}
     {{- $title := .title }}
     {{- with .title_param }}{{ $title = site.Param . }}{{ end }}
     <li>
-      <div class="timeline-head">
-        <h3>{{ $title }} · {{ .org }}</h3>
-        <span class="timeline-meta">{{ .where }} · {{ .dates }}</span>
+      <div class="entry-row">
+        <span class="entry-title plain">{{ .org }}</span>
+        <span class="entry-date">{{ .dates }}</span>
       </div>
-      <p>{{ .summary }}</p>
+      <p class="entry-role">{{ $title }} · {{ .where }}</p>
+      <p class="entry-desc">{{ .summary }}</p>
     </li>
     {{- end }}
-  </ol>
+  </ul>
 </section>
 
-<section class="home-section" aria-labelledby="oss-title">
+<section class="home-block" aria-labelledby="oss-title">
   <h2 id="oss-title">Open source</h2>
-  <ul class="oss">
+  <ul class="entries">
     {{- range $p.opensource }}
-    <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
-      {{- with .stars }} <span class="stars">{{ . }}</span>{{ end }}<br>
-      <span>{{ .summary }}</span></li>
+    <li>
+      <a class="entry-title" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+      {{- with .stars }} <span class="entry-date">{{ . }}</span>{{ end }}
+      <p class="entry-desc">{{ .summary }}</p>
+    </li>
     {{- end }}
   </ul>
 </section>
 
-<section class="home-section" aria-labelledby="skills-title">
-  <h2 id="skills-title">Skills</h2>
-  <ul class="tags">
-    {{- range $p.skills }}<li>{{ . }}</li>{{ end }}
-  </ul>
-</section>
-
-<section class="home-section" aria-labelledby="edu-title">
+<section class="home-block" aria-labelledby="edu-title">
   <h2 id="edu-title">Education</h2>
-  <ul class="edu">
+  <ul class="entries">
     {{- range $p.education }}
-    <li><strong>{{ .degree }}</strong>, {{ .school }} <span class="timeline-meta">{{ .dates }}</span></li>
+    <li>
+      <div class="entry-row">
+        <span class="entry-title plain">{{ .degree }}, {{ .school }}</span>
+        <span class="entry-date">{{ .dates }}</span>
+      </div>
+    </li>
     {{- end }}
   </ul>
-</section>
-
-<section class="home-section" aria-labelledby="contact-title">
-  <h2 id="contact-title">Contact</h2>
-  <p>The quickest way to reach me is email. I'm also on LinkedIn and GitHub.</p>
-  {{ partial "social_icons.html" (dict "align" "left") }}
 </section>
 {{- end }}

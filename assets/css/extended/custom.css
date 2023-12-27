@@ -1,62 +1,45 @@
-/* Home page layout (PaperMod bundles every file in assets/css/extended/). */
-.hero { padding: 24px 0 8px; }
-.hero h1 { font-size: 40px; line-height: 1.15; margin-bottom: 8px; }
-.hero-headline { font-size: 20px; font-weight: 600; color: var(--primary); margin-bottom: 12px; }
-.hero-identity { color: var(--secondary); max-width: 62ch; margin-bottom: 16px; }
-.hero-location { color: var(--secondary); font-size: 14px; margin-top: 12px; }
+/* Home page: Karpathy-style intro, then simple text sections. */
 
-.chips, .tags, .card-results, .oss, .edu, .timeline { list-style: none; padding: 0; margin: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.chip {
-  border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
-  font-size: 14px; background: var(--entry);
+.intro {
+  display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: start;
+  padding: 36px 0 8px;
+}
+.intro-photo {
+  width: 200px; height: 200px; object-fit: cover; border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.intro-text h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+.intro-tagline { font-size: 20px; line-height: 1.45; margin-top: 10px; color: var(--primary); }
+.intro-bio { font-size: 17px; line-height: 1.65; margin-top: 14px; color: var(--content); }
+.intro-meta { font-size: 15px; color: var(--secondary); margin-top: 10px; }
+.intro-links { font-size: 16px; margin-top: 12px; color: var(--secondary); }
+.intro-links a { color: var(--accent); box-shadow: none; font-weight: 500; }
+.intro-links a:hover { text-decoration: underline; }
+
+.home-block { margin-top: 52px; }
+.home-block h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--secondary); padding-bottom: 10px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
 }
 
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.chip a { box-shadow: none; }
-.chip a:hover { text-decoration: underline; }
+.entries { list-style: none; padding: 0; margin: 0; }
+.entries li { margin-bottom: 22px; }
+.entry-title { font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--primary); }
+a.entry-title { box-shadow: none; }
+a.entry-title:hover { color: var(--accent); }
+.entry-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; }
+.entry-date { font-size: 15px; color: var(--secondary); white-space: nowrap; }
+.entry-role { font-size: 15px; color: var(--secondary); margin-top: 2px; }
+.entry-desc { font-size: 16px; line-height: 1.6; color: var(--secondary); margin-top: 4px; }
 
-.button {
-  display: inline-block; padding: 8px 16px; border-radius: 8px; font-size: 15px;
-  border: 1px solid var(--border); background: var(--entry); color: var(--primary);
+@media (max-width: 640px) {
+  .intro { grid-template-columns: 1fr; gap: 20px; padding-top: 20px; }
+  .intro-photo { width: 140px; height: 140px; }
+  .intro-text h1 { font-size: 34px; }
+  .intro-tagline { font-size: 18px; }
 }
-.button.primary { background: var(--primary); color: var(--theme); border-color: var(--primary); }
-.button:hover, .button:focus-visible { opacity: 0.85; }
-
-.home-section { margin-top: 44px; }
-.home-section h2 { font-size: 24px; margin-bottom: 16px; }
-
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: var(--entry); }
-.card h3 { font-size: 18px; margin-bottom: 8px; }
-.card p, .card-results { color: var(--secondary); font-size: 15px; }
-.card-results li::before { content: "→ "; }
-
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.tags li {
-  font-size: 13px; padding: 2px 10px; border-radius: 6px;
-  background: var(--code-bg); color: var(--primary);
-}
-
-.timeline li { padding: 0 0 18px 18px; border-left: 2px solid var(--border); position: relative; }
-.timeline li::before {
-  content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px;
-  border-radius: 50%; background: var(--primary);
-}
-.timeline-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
-.timeline h3 { font-size: 17px; }
-.timeline-meta { color: var(--secondary); font-size: 14px; }
-.timeline p { color: var(--secondary); margin-top: 4px; }
-
-.oss li, .edu li { margin-bottom: 10px; }
-.oss span { color: var(--secondary); font-size: 15px; }
-.stars { font-size: 14px; color: var(--secondary); }
-
-.empty-state { color: var(--secondary); border: 1px dashed var(--border); border-radius: 10px; padding: 16px; }
 
 pre.mermaid { background: transparent; text-align: center; }
 
-@media (max-width: 600px) {
-  .hero h1 { font-size: 32px; }
-  .hero-headline { font-size: 18px; }
-}
+/* White background on list pages too (PaperMod paints them grey). */
+.list { background: var(--theme); }
