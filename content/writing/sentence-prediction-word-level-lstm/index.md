@@ -4,13 +4,14 @@ description: "Sentence suggestions for a repair-request form: cleaning a noisy c
 date: 2019-10-16
 tags: ["machine-learning", "nlp", "lstm", "keras", "language-modeling"]
 ShowToc: false
+cover:
+  image: "header.webp"
+  alt: "Illustration of chat suggestions and a robot next to a phone"
+  caption: "Image designed by freepik.com/upklyak"
+  relative: true
 ---
 
 *Originally published in Towards AI on Medium on 16 October 2019.*
-
-![Image Designed by freepik.com/upklyak](header.webp)
-
-*Image Designed by freepik.com/upklyak*
 
 This projected was originally was for one of my clients on [up-work](https://www.upwork.com/fl/irdanish). You can find the code on my [Github](https://github.com/irdanish11/Sentence-Prediction-using-LSTMs_aka-Language-Modeling) repo. Unfortunately, It does not contain the data-set(corpus) on which I’ve trained the model due to some privacy reasons. But you can train it on any text corpus which you want.
 

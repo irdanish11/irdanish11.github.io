@@ -4,11 +4,13 @@ description: "What makes Boltzmann Machines different from other neural networks
 date: 2019-11-01
 tags: ["machine-learning", "deep-learning", "unsupervised-learning", "recommender-systems"]
 ShowToc: false
+cover:
+  image: "bm-network.webp"
+  alt: "Boltzmann Machine: every node connected to every other node, with no arrows on the connections"
+  relative: true
 ---
 
 *Originally published in Towards AI on Medium on 1 November 2019. Based on my notes from the Deep Learning A–Z course.*
-
-![Boltzmann Machine](bm-network.webp)
 
 Have you ever wondered how YouTube finds out which videos you do like or which you don’t and then show the suggestions some of the videos that you may like. Even if we go to any online shopping website such as amazon, we often see that this product is recommended for you. On Netflix we see that this movie is recommended for you. So how this actually happens. This whole process is called recommender system. Which in itself are very broad and complex systems. There are several techniques and algorithms out there to build these recommender systems. In this story we will discuss one of the very popular technique (or one can also call it algorithm) used to build recommender systems. You might have guessed, we are going to talk about Boltzmann machines. So lets get started.
 

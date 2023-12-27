@@ -1,0 +1,21 @@
+{{- /* List of posts, each with an optional thumbnail taken from its cover image.
+       Context: a collection of pages. */ -}}
+<ul class="entries with-thumbs">
+  {{- range . }}
+  {{- $p := . }}
+  {{- $img := "" }}
+  {{- with $p.Params.cover.image }}{{ $img = $p.Resources.Get . }}{{ end }}
+  <li class="{{ if $img }}has-thumb{{ else }}no-thumb{{ end }}">
+    {{- with $img }}
+    <a class="entry-thumb" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async">
+    </a>
+    {{- end }}
+    <div class="entry-body">
+      <a class="entry-title" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+      <span class="entry-date">{{ $p.Date.Format "Jan 2006" }}</span>
+      {{- with $p.Description }}<p class="entry-desc">{{ . }}</p>{{ end }}
+    </div>
+  </li>
+  {{- end }}
+</ul>

@@ -43,3 +43,23 @@ pre.mermaid { background: transparent; text-align: center; }
 
 /* White background on list pages too (PaperMod paints them grey). */
 .list { background: var(--theme); }
+
+/* Post lists with thumbnails (home Writing section and /writing/). */
+.entries.with-thumbs li { display: grid; grid-template-columns: 132px 1fr; gap: 18px; align-items: start; }
+.entries.with-thumbs li.no-thumb { grid-template-columns: 1fr; }
+.entry-thumb { display: block; box-shadow: none; }
+.entry-thumb img {
+  width: 132px; height: 88px; object-fit: cover; border-radius: 10px;
+  border: 1px solid var(--border); background: #fff; display: block;
+}
+.entry-body .entry-date { display: block; margin-top: 2px; }
+.section-intro { margin-bottom: 28px; }
+@media (max-width: 520px) {
+  .entries.with-thumbs li { grid-template-columns: 96px 1fr; gap: 14px; }
+  .entry-thumb img { width: 96px; height: 64px; }
+}
+
+/* Cover image at the top of a post. */
+.post-single .entry-cover { margin: 0 0 28px; }
+.post-single .entry-cover img { border-radius: 14px; border: 1px solid var(--border); background: #fff; }
+.post-single .entry-cover p { font-size: 14px; color: var(--secondary); text-align: center; margin-top: 8px; }
