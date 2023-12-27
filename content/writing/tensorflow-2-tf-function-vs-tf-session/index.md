@@ -4,11 +4,13 @@ description: "How tf.function replaces graphs and sessions in TensorFlow 2: what
 date: 2020-07-08
 tags: ["machine-learning", "tensorflow", "autograph", "python"]
 ShowToc: false
+cover:
+  image: "header.webp"
+  alt: "TensorFlow logo"
+  relative: true
 ---
 
 *Originally published on Medium on 8 July 2020.*
-
-![TF 2](header.webp)
 
 If you learned TensorFlow 1.x, you remember the ritual: build a graph, create a session, initialise the variables, then call `sess.run` and hope you fed the right placeholders. TensorFlow 2 threw most of that away. Code runs eagerly, line by line, like NumPy. When you want the speed of a graph back, you put `@tf.function` on a Python function.
 

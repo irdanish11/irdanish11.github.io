@@ -4,11 +4,13 @@ description: "Parameters versus hyperparameters, and the ones that matter most w
 date: 2019-09-09
 tags: ["machine-learning", "deep-learning", "neural-networks", "hyperparameters"]
 ShowToc: false
+cover:
+  image: "header.webp"
+  alt: "A human brain drawn as glowing blue circuit-board lines on a dark background"
+  relative: true
 ---
 
 *Originally published in Towards AI on Medium on 9 September 2019, as Chapter 2 (Part B) of my Deep Learning Series.*
-
-![Hyper-parameters header](header.webp)
 
 In the [previous story (part A)](https://medium.com/towards-artificial-intelligence/deep-learning-series-chapter-2-part-a-18f742260e2a), we covered the structure of a neural network and its three main building blocks. This story walks through the elements that make neural networks so powerful and set them apart from other machine learning algorithms.
 

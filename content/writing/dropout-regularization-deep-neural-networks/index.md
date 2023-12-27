@@ -4,11 +4,14 @@ description: "Why switching off random neurons during training stops a network f
 date: 2019-09-13
 tags: ["machine-learning", "deep-learning", "regularization", "dropout", "keras"]
 ShowToc: false
+cover:
+  image: "header.webp"
+  alt: "A fully connected neural network next to the same network after dropout, with crossed-out units and their connections removed"
+  caption: "Figure from Srivastava et al., Dropout: A Simple Way to Prevent Neural Networks from Overfitting (2014)"
+  relative: true
 ---
 
 *Originally published in Towards AI on Medium on 13 September 2019.*
-
-![Dropout header](header.webp)
 
 If you have trained a neural network on a small dataset, you have probably seen this: training accuracy keeps climbing, validation accuracy stalls, and then it starts to fall. The network has stopped learning the problem and started memorising the examples, noise included. That is overfitting, and the bigger the network compared with the data, the faster it happens.
 

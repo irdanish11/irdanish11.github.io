@@ -4,11 +4,13 @@ description: "An intuition for how recurrent neural networks work: why order mat
 date: 2019-05-22
 tags: ["machine-learning", "deep-learning", "rnn", "mathematics"]
 ShowToc: false
+cover:
+  image: "header.webp"
+  alt: "A feedforward network unrolled across time steps t1 to t, next to a recurrent network in which each time step's hidden unit feeds the next"
+  relative: true
 ---
 
 *Originally published in Towards AI on Medium on 22 May 2019.*
-
-![RNN header](header.webp)
 
 Machine learning, deep learning and artificial neural networks are generating a lot of buzz right now. Many programmers are keen to use the fancy frameworks but have little interest in what actually happens under the hood. So today we'll look at recurrent neural networks and the basic math behind them, the math that lets them do things other neural networks can only dream of.
 

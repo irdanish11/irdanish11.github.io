@@ -4,13 +4,14 @@ description: "How artificial neurons relate to biological ones, what problems ne
 date: 2019-06-18
 tags: ["machine-learning", "deep-learning", "neural-networks"]
 ShowToc: false
+cover:
+  image: "header.webp"
+  alt: "A biological neuron linked through an AI chip to a small artificial neural network, with the words Artificial Neural Network"
+  caption: "From human neuron to an artificial neural network"
+  relative: true
 ---
 
 *Originally published in Towards AI on Medium on 18 June 2019, as Chapter 2 (Part A) of my Deep Learning Series.*
-
-![From human neuron to an artificial neural network](header.webp)
-
-*From human neuron to an artificial neural network*
 
 In my [previous story (Deep Learning Series Ch:1)](https://medium.com/towards-artificial-intelligence/deep-learning-series-chapter-1-introduction-to-deep-learning-d790feb974e2), I covered deep learning and gave a first look at neural networks. In this story we'll explore neural networks in more depth. Let's begin.
 

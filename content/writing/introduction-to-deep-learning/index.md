@@ -4,13 +4,14 @@ description: "A brief introduction to deep learning without the mathematics: wha
 date: 2019-05-31
 tags: ["machine-learning", "deep-learning", "neural-networks"]
 ShowToc: false
+cover:
+  image: "header.webp"
+  alt: "A neural network with input, hidden and output layers classifying pictures of a dog and a cat"
+  caption: "Open-source licensed image, Source: Google"
+  relative: true
 ---
 
 *Originally published in Towards AI on Medium on 31 May 2019, as Chapter 1 of my Deep Learning Series.*
-
-![Open-source licensed image, Source: Google](header.webp)
-
-*Open-source licensed image, Source: Google*
 
 AI is advancing quickly, and deep learning is one of the main forces behind that progress. As a branch of machine learning, it keeps reshaping the world around us.
 
