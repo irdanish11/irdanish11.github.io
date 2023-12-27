@@ -19,41 +19,6 @@
   </div>
 </section>
 
-<section class="home-block" aria-labelledby="work-title">
-  <h2 id="work-title">Work</h2>
-  {{- $work := where site.RegularPages "Section" "work" }}
-  {{- with $work }}
-  <ul class="entries">
-    {{- range .ByWeight }}
-    <li>
-      <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-      {{- with .Description }}<p class="entry-desc">{{ . }}</p>{{ end }}
-    </li>
-    {{- end }}
-  </ul>
-  {{- else }}
-  <p class="entry-desc">Case studies coming soon.</p>
-  {{- end }}
-</section>
-
-<section class="home-block" aria-labelledby="writing-title">
-  <h2 id="writing-title">Writing</h2>
-  {{- $posts := where site.RegularPages "Section" "writing" }}
-  {{- with $posts }}
-  <ul class="entries">
-    {{- range .ByDate.Reverse }}
-    <li>
-      <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-      <span class="entry-date">{{ .Date.Format "Jan 2006" }}</span>
-      {{- with .Description }}<p class="entry-desc">{{ . }}</p>{{ end }}
-    </li>
-    {{- end }}
-  </ul>
-  {{- else }}
-  <p class="entry-desc">Engineering notes on LLM systems, MLOps and cloud platforms. First posts coming soon.</p>
-  {{- end }}
-</section>
-
 <section class="home-block" aria-labelledby="exp-title">
   <h2 id="exp-title">Experience</h2>
   <ul class="entries">
@@ -72,6 +37,37 @@
   </ul>
 </section>
 
+<section class="home-block" aria-labelledby="edu-title">
+  <h2 id="edu-title">Education</h2>
+  <ul class="entries">
+    {{- range $p.education }}
+    <li>
+      <div class="entry-row">
+        <span class="entry-title plain">{{ .degree }}, {{ .school }}</span>
+        <span class="entry-date">{{ .dates }}</span>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+
+<section class="home-block" aria-labelledby="work-title">
+  <h2 id="work-title">Work</h2>
+  {{- $work := where site.RegularPages "Section" "work" }}
+  {{- with $work }}
+  <ul class="entries">
+    {{- range .ByWeight }}
+    <li>
+      <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- with .Description }}<p class="entry-desc">{{ . }}</p>{{ end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="entry-desc">Case studies coming soon.</p>
+  {{- end }}
+</section>
+
 <section class="home-block" aria-labelledby="oss-title">
   <h2 id="oss-title">Open source</h2>
   <ul class="entries">
@@ -85,17 +81,21 @@
   </ul>
 </section>
 
-<section class="home-block" aria-labelledby="edu-title">
-  <h2 id="edu-title">Education</h2>
+<section class="home-block" aria-labelledby="writing-title">
+  <h2 id="writing-title">Writing</h2>
+  {{- $posts := where site.RegularPages "Section" "writing" }}
+  {{- with $posts }}
   <ul class="entries">
-    {{- range $p.education }}
+    {{- range .ByDate.Reverse }}
     <li>
-      <div class="entry-row">
-        <span class="entry-title plain">{{ .degree }}, {{ .school }}</span>
-        <span class="entry-date">{{ .dates }}</span>
-      </div>
+      <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="entry-date">{{ .Date.Format "Jan 2006" }}</span>
+      {{- with .Description }}<p class="entry-desc">{{ . }}</p>{{ end }}
     </li>
     {{- end }}
   </ul>
+  {{- else }}
+  <p class="entry-desc">Engineering notes on LLM systems, MLOps and cloud platforms. First posts coming soon.</p>
+  {{- end }}
 </section>
 {{- end }}
