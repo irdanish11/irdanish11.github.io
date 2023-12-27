@@ -51,6 +51,9 @@ opensource:
   - name: "graph-recommend"
     url: "https://github.com/irdanish11/graph-recommend"
     summary: "GraphSAGE link-prediction recommender on Amazon review data, with a depth ablation from 1 to 9 layers (DGL, PyTorch). MS project."
+  - name: "parchix"
+    url: "https://github.com/irdanish11/parchix"
+    summary: "Post-install setup for Arch-based Linux workstations used for development and ML: an i3 desktop, zsh, developer tooling and conda environments for TensorFlow and PyTorch, from a menu or unattended (Bash)."
 
 skills:
   - Python
