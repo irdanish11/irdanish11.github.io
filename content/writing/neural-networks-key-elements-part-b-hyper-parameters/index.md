@@ -12,7 +12,7 @@ cover:
 
 *Originally published in Towards AI on Medium on 9 September 2019, as Chapter 2 (Part B) of my Deep Learning Series.*
 
-In the [previous story (part A)](https://medium.com/towards-artificial-intelligence/deep-learning-series-chapter-2-part-a-18f742260e2a), we covered the structure of a neural network and its three main building blocks. This story walks through the elements that make neural networks so powerful and set them apart from other machine learning algorithms.
+In the [previous story (part A)]({{< relref "/writing/neural-networks-key-elements-part-a" >}}), we covered the structure of a neural network and its three main building blocks. This story walks through the elements that make neural networks so powerful and set them apart from other machine learning algorithms.
 
 Last time we looked at units/neurons, weights/parameters and biases. Today's topic is hyper-parameters.
 

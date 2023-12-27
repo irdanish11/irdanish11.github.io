@@ -13,7 +13,7 @@ cover:
 
 *Originally published in Towards AI on Medium on 18 June 2019, as Chapter 2 (Part A) of my Deep Learning Series.*
 
-In my [previous story (Deep Learning Series Ch:1)](https://medium.com/towards-artificial-intelligence/deep-learning-series-chapter-1-introduction-to-deep-learning-d790feb974e2), I covered deep learning and gave a first look at neural networks. In this story we'll explore neural networks in more depth. Let's begin.
+In my [previous story (Deep Learning Series Ch:1)]({{< relref "/writing/introduction-to-deep-learning" >}}), I covered deep learning and gave a first look at neural networks. In this story we'll explore neural networks in more depth. Let's begin.
 
 To understand neural networks (NNs), we first need a quick look at how biological neurons, the neurons in the human brain, are built and how they work, because NNs try to imitate the way the brain works.
 
@@ -89,6 +89,6 @@ Biases are what the NN “thinks” it should add after multiplying the data by 
 
 ![Biases](biases.webp)
 
-That's enough for this story. The [next story](https://medium.com/towards-artificial-intelligence/introduction-to-neural-networks-and-their-key-elements-part-b-hyper-parameters-71f50958b7fc) covers the remaining elements of neural networks, such as [Hyper-Parameters and Activation Functions.](https://medium.com/towards-artificial-intelligence/introduction-to-neural-networks-and-their-key-elements-part-b-hyper-parameters-71f50958b7fc)
+That's enough for this story. The [next story]({{< relref "/writing/neural-networks-key-elements-part-b-hyper-parameters" >}}) covers the remaining elements of neural networks, such as [Hyper-Parameters and Activation Functions.]({{< relref "/writing/neural-networks-key-elements-part-b-hyper-parameters" >}})
 
 To see my work you can follow me on [GitHub](https://github.com/irdanish11).

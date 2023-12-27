@@ -126,6 +126,6 @@ Put simply, at any given moment the network keeps a memory of everything up to t
 
 This post gave a short introduction to the vast field of deep learning. I left out the mathematical details of these concepts; each one will be covered in its own detailed article.
 
-Read the next chapter of the Deep Learning Series: [Introduction to Neural Networks and their Key elements](https://medium.com/towards-artificial-intelligence/deep-learning-series-chapter-2-part-a-18f742260e2a).
+Read the next chapter of the Deep Learning Series: [Introduction to Neural Networks and their Key elements]({{< relref "/writing/neural-networks-key-elements-part-a" >}}).
 
 To see my work you can follow me on [GitHub](https://github.com/irdanish11).
