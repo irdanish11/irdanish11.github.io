@@ -1,18 +1,21 @@
 ---
 title: "About"
-description: "Irfan Danish: AI & MLOps engineer who takes ML and LLM systems from prototype to production, and then owns them."
+description: "Irfan Danish: AI engineer who builds machine-learning and LLM systems end to end, from training models to running agent platforms in production."
 ShowToc: false
 ShowReadingTime: false
 ShowBreadCrumbs: false
 ---
 
-I'm an AI and MLOps engineer based in Islamabad, Pakistan. I take machine-learning and LLM systems from prototype to production, and then I own them: the serving, the platform, the pipelines, the cloud, the cost and the reliability. Since 2019 I've done that remotely, with teams in Australia and the UK.
+I'm an AI engineer based in Islamabad, Pakistan. For more than seven years I've built machine-learning systems end to end: designing and training the models, getting them into production, and keeping them fast, correct and affordable once they're there. Since 2019 I've done that remotely, with teams in Australia and the UK.
 
-I like the part of ML that happens after the notebook. A model that scores well offline is the start of the job. Making it answer in milliseconds, retrain itself every week, bill correctly, survive a bad deploy and cost less next quarter is where most of my work has been.
+My first years were hands-on modelling. I built sequence-to-sequence models with attention for sentence completion, Siamese networks trained with weak supervision to spot duplicate work orders, multi-tenant text classifiers, and computer-vision models for fall detection and video surveillance. From there I moved closer to production, building the platforms that train, ship and monitor models on AWS and Azure. Most recently I've been building agentic AI: multi-tenant platforms where businesses create LLM agents that call tools over MCP, hand work to each other and talk to customers by voice.
+
+What ties it together is that I like to understand a model well enough to train it, and well enough to know what it needs to survive in production.
 
 ## What I work on
 
-- **LLM agents in production.** Multi-tenant agent platforms built on LangGraph and the Model Context Protocol (MCP): multi-agent orchestration, voice agents, and the unglamorous parts that make them hold up under load, like streaming latency, token metering, billing correctness and load-tested performance. → [Making an AI agent platform fast, correct and billable](/work/agent-platform-performance/)
+- **Agentic AI and LLM systems.** Multi-tenant agent platforms built on LangGraph and the Model Context Protocol (MCP): multi-agent orchestration, voice agents, and the unglamorous parts that make them hold up under load, like streaming latency, token metering, billing correctness and load-tested performance. → [Making an AI agent platform fast, correct and billable](/work/agent-platform-performance/)
+- **Applied machine learning.** NLP and computer vision, from cleaning messy data to training and evaluating the model: sequence-to-sequence models with attention and beam search, Siamese networks with triplet loss, multi-tenant classifiers, and video models for fall detection and surveillance. → [Beam search inside a TensorFlow graph](/writing/beam-search-inside-tensorflow-graph/) · [Sentence prediction with an LSTM](/writing/sentence-prediction-word-level-lstm/)
 - **ML platforms.** Training-to-serving platforms on AWS SageMaker, with model registries, promotion gates, rollback, and bias and drift monitoring. GPU model serving on AWS and Azure. → [Responsible-AI MLOps on SageMaker](/work/responsible-ai-mlops-sagemaker/)
 - **Cloud and delivery.** Terraform at multi-account scale, CI/CD that whole engineering teams adopt, and keyless access with SSO and GitHub OIDC. → [A build engine a whole company adopted](/work/change-aware-cicd-keyless-oidc/)
 
