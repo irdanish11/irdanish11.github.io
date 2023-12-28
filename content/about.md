@@ -8,9 +8,7 @@ ShowBreadCrumbs: false
 
 I'm an AI engineer based in Islamabad, Pakistan. For more than seven years I've built machine-learning systems end to end: designing and training the models, getting them into production, and keeping them fast, correct and affordable once they're there. Since 2019 I've done that remotely, with teams in Australia and the UK.
 
-My first years were hands-on modelling. I built sequence-to-sequence models with attention for sentence completion, Siamese networks trained with weak supervision to spot duplicate work orders, multi-tenant text classifiers, and computer-vision models for fall detection and video surveillance. From there I moved closer to production, building the platforms that train, ship and monitor models on AWS and Azure. Most recently I've been building agentic AI: multi-tenant platforms where businesses create LLM agents that call tools over MCP, hand work to each other and talk to customers by voice.
-
-What ties it together is that I like to understand a model well enough to train it, and well enough to know what it needs to survive in production.
+I started on the modelling side: cleaning messy data, training models and staring at validation curves until they behaved. Then I followed those models into production, because a model that scores well offline is only the start of the job. Making it answer in milliseconds, retrain itself every week, survive a bad deploy and cost less next quarter turned out to be just as interesting. Most recently I've been building agentic AI, where the model is no longer the whole product: agents call tools, hand work to each other and talk to customers, and every one of those steps has to be fast, correct and billed right.
 
 ## What I work on
 
