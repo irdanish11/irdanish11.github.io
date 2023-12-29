@@ -2,7 +2,7 @@
 title: "A build engine a whole company adopted, and deploys that hold no AWS keys"
 description: "How one config-driven build engine spread to 14 repos and 19 engineers at a UK responsible-AI company, and how I then moved people to SSO and pipelines to GitHub OIDC so that nobody needed a long-lived AWS key."
 date: 2026-12-05
-weight: 30
+weight: 40
 hideMeta: true
 ShowToc: false
 ShowBreadCrumbs: false

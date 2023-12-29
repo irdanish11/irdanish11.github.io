@@ -2,7 +2,7 @@
 title: "Building a multi-tenant AI agent platform"
 description: "The features I designed and built for a platform where businesses create their own chat and voice agents: an agent runtime we owned, MCP tool connectors, knowledge bases, teams of agents, voice calling, and billing that charges every model and every agent correctly."
 date: 2026-12-05
-weight: 20
+weight: 10
 hideMeta: true
 ShowToc: false
 ShowBreadCrumbs: false

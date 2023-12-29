@@ -2,7 +2,7 @@
 title: "Responsible-AI MLOps for a police safeguarding model: gated, monitored, reversible"
 description: "How I took a public-sector safeguarding model from notebooks to a governed SageMaker platform: a registry gate, bias and SHAP-drift monitoring on an endpoint that lives for one night, and promotion across AWS accounts with one-step rollback."
 date: 2026-12-05
-weight: 10
+weight: 30
 hideMeta: true
 ShowToc: false
 ShowBreadCrumbs: false

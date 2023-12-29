@@ -2,7 +2,7 @@
 title: "Rebuilding a GPU computer-vision pipeline without stopping releases"
 description: "How I moved a chain of damage-analysis models from synchronous Flask to async FastAPI, broke a git-submodule umbrella into independently released services, and made the pipeline return partial results instead of failing."
 date: 2026-12-05
-weight: 40
+weight: 20
 hideMeta: true
 ShowToc: false
 ShowBreadCrumbs: false
