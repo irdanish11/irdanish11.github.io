@@ -1,12 +1,12 @@
 ---
 title: "About"
-description: "Irfan Danish: AI engineer who builds machine-learning and LLM systems end to end, from training models to running agent platforms in production."
+description: "Irfan Danish: AI and MLOps engineer who builds machine-learning and LLM systems, and the platforms that train, deploy and run them in production."
 ShowToc: false
 ShowReadingTime: false
 ShowBreadCrumbs: false
 ---
 
-I'm an AI engineer based in Islamabad, Pakistan. For more than seven years I've built machine-learning systems end to end: designing and training the models, getting them into production, and keeping them fast, correct and affordable once they're there. Since 2019 I've done that remotely, with teams in the UK, Australia, the UAE and the US.
+I'm an AI and MLOps engineer based in Islamabad, Pakistan. For more than seven years I've built machine-learning systems end to end: designing and training the models, getting them into production, and keeping them fast, correct and affordable once they're there. Since 2019 I've done that remotely, with teams in the UK, Australia, the UAE and the US.
 
 I started on the modelling side: cleaning messy data, training models and staring at validation curves until they behaved. Then I followed those models into production, because a model that scores well offline is only the start of the job. Making it answer in milliseconds, retrain itself every week, survive a bad deploy and cost less next quarter turned out to be just as interesting. Most recently I've been building agentic AI, where the model is no longer the whole product: agents call tools, hand work to each other and talk to customers, and every one of those steps has to be fast, correct and billed right.
 
