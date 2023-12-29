@@ -76,7 +76,7 @@ def fig3_adoption():
     s = SVG(960, 600, "One engine, fourteen copies",
             "A step chart of repositories running the engine, rising one adoption at a time from the first to the "
             "fourteenth, across six product lines. Below, three outcomes: 19 engineers onboarded services "
-            "through 91 config-only commits; from v3 the default build frequency was always, so entries rebuilt on "
+            "through config alone; from v3 the default build frequency was always, so entries rebuilt on "
             "every run unless set otherwise; and because the engine was copied rather than packaged, the 14 copies "
             "drifted into 13 different files.")
     adoptions = [dt.date(2023, 3, 16), dt.date(2023, 4, 19), dt.date(2023, 5, 19), dt.date(2023, 6, 1),
@@ -110,7 +110,7 @@ def fig3_adoption():
     s.text(500, bot + 48, "over time", size=15, color="#4b5563", anchor="middle")
 
     y, h, w = 410, 150, 280
-    s.box(40, y, w, h, "Self-service", "19 engineers\n91 config-only commits\nno pipeline code touched",
+    s.box(40, y, w, h, "Self-service", "19 engineers\nonboarded through config\nno pipeline code touched",
           kind="good")
     s.box(340, y, w, h, "Default: always", "from v3, every entry\nrebuilt on every run\nunless set otherwise",
           kind="bad")

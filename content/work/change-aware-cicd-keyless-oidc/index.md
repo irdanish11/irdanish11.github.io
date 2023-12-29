@@ -30,7 +30,7 @@ At a UK responsible-AI company, I owned the MLOps and DevOps platform for severa
 
 {{< stats >}}
 {{< stat num="14 repos" label="across 6 product lines ran the build engine" >}}
-{{< stat num="19 engineers" label="onboarded services through 91 config-only commits" >}}
+{{< stat num="19 engineers" label="onboarded services by editing one config file" >}}
 {{< stat num="10 × 7" label="repos × AWS account-environments on GitHub OIDC, no stored keys" >}}
 {{< /stats >}}
 
@@ -42,11 +42,11 @@ At a UK responsible-AI company, I owned the MLOps and DevOps platform for severa
 
 ## Every repo had its own pipeline, and every pipeline rebuilt everything
 
-Before the engine, each repository deployed through its own hand-written CodeBuild script. Mine were no better than anyone else's: the first one I wrote, for an ML monorepo, was 66 lines of hard-coded steps. None of these scripts read a config file or looked at what had changed. Every build rebuilt every image, and adding a Lambda meant editing Bash and retesting the pipeline. One frontend was deployed by killing the process on its server and rebuilding in place.
+Before the engine, each repository deployed through its own hand-written CodeBuild script. Mine were no better than anyone else's: the first one I wrote, for an ML monorepo, was a short list of hard-coded steps. None of these scripts read a config file or looked at what had changed. Every build rebuilt every image, and adding a Lambda meant editing Bash and retesting the pipeline. One frontend was deployed by killing the process on its server and rebuilding in place.
 
 I wanted one deployer that any team could drive from a file in its own repository. The obvious candidates were SAM, the Serverless Framework and CDK, and I decided against all three. Terraform already owned our functions, aliases, IAM and pipelines, and putting image tags into Terraform would have tied every code release to an infrastructure apply. So I drew a line: Terraform owns the shape of things, and the engine owns only code versions. The engine itself is Bash with yq and jq, which needs nothing extra on the build host.
 
-The first version went into a data-engineering monorepo, at 139 lines. It read a `buildconfig.yml`, built each listed image, tagged it with the short commit SHA and `latest`, and pushed it to ECR. For Lambda images it then published a new function version and moved an alias named after the environment. Each release is immutable and the alias says which one is live, so rolling back means moving the alias back. One image could also feed many functions, each with its own handler: fewer builds, at the cost of a bigger blast radius per image.
+The first version went into a data-engineering monorepo. It read a `buildconfig.yml`, built each listed image, tagged it with the short commit SHA and `latest`, and pushed it to ECR. For Lambda images it then published a new function version and moved an alias named after the environment. Each release is immutable and the alias says which one is live, so rolling back means moving the alias back. One image could also feed many functions, each with its own handler: fewer builds, at the cost of a bigger blast radius per image.
 
 ## A merge that deployed nothing, and said nothing
 
@@ -64,9 +64,9 @@ In change-aware mode the effect is easy to see: in an ML monorepo with 12 images
 
 ## Teammates shipped by editing YAML, not Bash
 
-Over time the config grew into a small schema. Each entry became a list item declaring its image, its source folder, the functions it fed, the environments it was allowed to reach and its build arguments, filled in from environment values at build time. An entry could stop at "image only" for ECS, SageMaker and EC2 services that pull their own images. Multi-architecture builds became an opt-in flag per image, so arm64 was possible without forcing anyone onto it. Later came a build-frequency setting and pre-build commands for copying shared code into a Docker build context. The script grew from 139 lines to 378 in its largest variant.
+Over time the config grew into a small schema. Each entry became a list item declaring its image, its source folder, the functions it fed, the environments it was allowed to reach and its build arguments, filled in from environment values at build time. An entry could stop at "image only" for ECS, SageMaker and EC2 services that pull their own images. Multi-architecture builds became an opt-in flag per image, so arm64 was possible without forcing anyone onto it. Later came a build-frequency setting and pre-build commands for copying shared code into a Docker build context.
 
-I added the engine to each new repository myself and wired its pipeline in Terraform, so each of the 14 adoptions, across six product lines, began with my commit. After that, the work belonged to the teams. Nineteen engineers made 91 commits that touched only `buildconfig.yml`: Stripe payment Lambdas, Fargate scrapers, a database-migration Lambda that used the pre-build hook. None of them had to open the pipeline script. On one SaaS backend, each of 1,099 merges triggered an automated dev deploy.
+I added the engine to each new repository myself and wired its pipeline in Terraform, so I set up each of the 14 adoptions, across six product lines. After that, the work belonged to the teams. Nineteen engineers then onboarded services by changing only `buildconfig.yml`: Stripe payment Lambdas, Fargate scrapers, a database-migration Lambda that used the pre-build hook. None of them had to open the pipeline script. On one SaaS backend, every merge triggered an automated dev deploy.
 
 Not every roll-out went cleanly. When I added the engine to one data-engineering repository, I put the script at the repo root and left the path the pipeline expected empty, so its first build found no image. A teammate copied the script into place and I removed the duplicate. Separately, a jq quirk treated a boolean `false` as missing, so switching off alias moves did nothing until I changed the engine to read the raw value.
 
@@ -81,12 +81,12 @@ And I never measured build times. There were no CodeBuild duration figures from 
 {{< fig n="3" src="fig-3-adoption.svg" wide="true"
     title="One engine, fourteen copies"
     lead="Adoption grew steadily; so did the cost of copying instead of packaging."
-    alt="A step chart of repositories running the engine, rising one adoption at a time from 1 to 14, across six product lines. Below it, three cards: Self-service, 19 engineers made 91 config-only commits without touching pipeline code; Default always, from v3 every entry was rebuilt on every run unless set otherwise; Copied, not packaged, the 14 copies drifted into 13 different files."
+    alt="A step chart of repositories running the engine, rising one adoption at a time from 1 to 14, across six product lines. Below it, three cards: Self-service, 19 engineers onboarded services through config without touching pipeline code; Default always, from v3 every entry was rebuilt on every run unless set otherwise; Copied, not packaged, the 14 copies drifted into 13 different files."
     note="The adoption was real, but two of my own choices, an \"always\" default and copy-paste distribution, limited what it delivered." >}}
 
 ## No long-lived keys, for people or for pipelines
 
-The second half of the story starts with people. Human access had run through IAM users and groups managed in Terraform, set up earlier by colleagues. I moved it onto IAM Identity Center (AWS's single sign-on): two permission sets, full and read-only, with 8-hour sessions. Each account gets its own customer-managed policy behind them, and the full-access policy explicitly denies creating IAM users and access keys, along with 74 actions that would change the network. I chose this over AWS's managed administrator policy because that one has no such deny. The price was about 790 lines of policy to maintain.
+The second half of the story starts with people. Human access had run through IAM users and groups managed in Terraform, set up earlier by colleagues. I moved it onto IAM Identity Center (AWS's single sign-on): two permission sets, full and read-only, with 8-hour sessions. Each account gets its own customer-managed policy behind them, and the full-access policy explicitly denies creating IAM users and access keys, along with 74 actions that would change the network. I chose this over AWS's managed administrator policy because that one has no such deny. The price was a large policy to maintain.
 
 The deny has a limit, and I should be plain about it. It lives in the permission set's policy, not in an organisation-wide SCP (a service control policy, which even an account's administrators cannot override). The full-access policy still grants broad IAM rights, so a determined holder could edit the deny away. It is a guardrail against mistakes, not a hard boundary.
 
@@ -125,7 +125,7 @@ Both halves came down to one idea: make the safe path the easy one. The engine s
 There is a lot I would do differently. I would package the engine once, as a versioned action with a changelog, instead of copying it into 14 repositories. I would make change-only builds the explicit default, with a forced full build as the escape hatch, and diff the whole pull-request range rather than each merge parent. I would record build durations and image counts from day one, so that a claim about speed could rest on measurements rather than structure. On the identity side, I would put the key-creation deny into an organisation-level SCP and give production its own role per repository. And I would treat keyless as half the job: removing long-lived keys is easy to measure, but every other credential needs a secrets manager from day one too.
 
 {{< endnote >}}
-**My role.** I wrote every version of the build engine and made the commit that added it to each of the 14 repositories. Teammates onboarded their own services through config, and made 15 small commits to copies of the script, one of which turned off multi-architecture builds in one repo. I owned the keyless-identity work, the account baseline, the runners, the GitHub Actions script library and the four deploy workflows. The company decided to move its source code to GitHub, and a colleague separately added CI-only GitHub Actions to another product. The application code these pipelines ship belongs to the product teams.
+**My role.** I wrote every version of the build engine and added it to each of the 14 repositories myself. Teammates onboarded their own services through config, and made a few small changes to copies of the script, one of which turned off multi-architecture builds in one repo. I owned the keyless-identity work, the account baseline, the runners, the GitHub Actions script library and the four deploy workflows. The company decided to move its source code to GitHub, and a colleague separately added CI-only GitHub Actions to another product. The application code these pipelines ship belongs to the product teams.
 
-**About the numbers.** Adoption, commit and repository counts come from git history; the OIDC coverage comes from the Terraform configuration. The 1-of-12 figure is structural: it follows from the build config and the diff, not from a timed run. The dev-deploy count is a proxy, counted from merges that each triggered a deploy. Runner hours are the configured schedule. Build times, CI minutes saved and the number of keys retired were never measured, so none are claimed here.
+**About the numbers.** Adoption, engineer and repository counts come from git history; the OIDC coverage comes from the Terraform configuration. The 1-of-12 figure is structural: it follows from the build config and the diff, not from a timed run. Runner hours are the configured schedule. Build times, CI minutes saved and the number of keys retired were never measured, so none are claimed here.
 {{< /endnote >}}
