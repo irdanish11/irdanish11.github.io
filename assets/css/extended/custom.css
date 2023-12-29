@@ -1,11 +1,11 @@
 /* Home page: Karpathy-style intro, then simple text sections. */
 
 .intro {
-  display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: start;
+  display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: start;
   padding: 36px 0 8px;
 }
 .intro-photo {
-  width: 200px; height: 200px; object-fit: cover; border-radius: 16px;
+  width: 240px; height: 240px; object-fit: cover; border-radius: 16px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 .intro-text h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
@@ -34,7 +34,7 @@ a.entry-title:hover { color: var(--accent); }
 
 @media (max-width: 640px) {
   .intro { grid-template-columns: 1fr; gap: 20px; padding-top: 20px; }
-  .intro-photo { width: 140px; height: 140px; }
+  .intro-photo { width: 180px; height: 180px; }
   .intro-text h1 { font-size: 34px; }
   .intro-tagline { font-size: 18px; }
 }
