@@ -90,3 +90,4 @@ education:
   - degree: "BS Electronics Engineering"
     school: "COMSATS University Islamabad"
     dates: "2015 – 2019"
+    note: "Final-year project: Batooni, an Urdu-language virtual assistant (2018–2019). An intent router sent questions about the weather, the time and poetry to live APIs and curated Urdu content, and handed open conversation to a seq2seq model with Bahdanau attention, built on an open-source TensorFlow chatbot. Shipped as a web app and REST API on AWS EC2."
