@@ -74,8 +74,8 @@ def _x(date, x0=120, x1=880, start=dt.date(2023, 3, 1), end=dt.date(2024, 12, 31
 
 def fig3_adoption():
     s = SVG(960, 600, "One engine, fourteen copies",
-            "A step chart of repositories running the engine, from the first in March 2023 to the fourteenth in "
-            "December 2024, across six product lines. Below, three outcomes: 19 engineers onboarded services "
+            "A step chart of repositories running the engine, rising one adoption at a time from the first to the "
+            "fourteenth, across six product lines. Below, three outcomes: 19 engineers onboarded services "
             "through 91 config-only commits; from v3 the default build frequency was always, so entries rebuilt on "
             "every run unless set otherwise; and because the engine was copied rather than packaged, the 14 copies "
             "drifted into 13 different files.")
@@ -106,11 +106,8 @@ def fig3_adoption():
     s.text(860, bot - 14 * unit - 16, "14 repos · 6 product lines", size=17, color="#1d4ed8", weight=700,
            anchor="end")
     # x axis labels
-    for d, label in [(dt.date(2023, 3, 1), "Mar 2023"), (dt.date(2024, 1, 1), "Jan 2024"),
-                     (dt.date(2024, 12, 31), "Dec 2024")]:
-        x = _x(d)
-        s.line([(x, bot), (x, bot + 8)], kind="muted", width=1)
-        s.text(x, bot + 30, label, size=15, color="#4b5563", anchor="middle")
+    s.arrow([(120, bot + 22), (880, bot + 22)], kind="muted")
+    s.text(500, bot + 48, "over time", size=15, color="#4b5563", anchor="middle")
 
     y, h, w = 410, 150, 280
     s.box(40, y, w, h, "Self-service", "19 engineers\n91 config-only commits\nno pipeline code touched",
@@ -159,9 +156,9 @@ def fig5_rollout():
             "Docker daemon, pushes them to each environment's registry, then either publishes a Lambda version and "
             "moves the environment alias or redeploys ECS, CodeDeploy or CloudFront. After a Lambda deploy, a "
             "migration gate waits for the update, invokes the migration function through the alias and fails the "
-            "pipeline on error. Bottom: timeline from runners on 30 July 2025, pilot live 11 August, old build spec "
-            "deleted 2 September, a data-science service in January 2026, to the SaaS backend and frontend in "
-            "April 2026.")
+            "pipeline on error. Bottom: the roll-out order, from self-hosted runners, to the pilot product going live, "
+            "to its old build spec being deleted, then a data-science service, then the SaaS backend and "
+            "frontend.")
     cx, w = 480, 520
     s.box(cx - w / 2, 20, w, 76, "Build once", "self-hosted runner · images stay in the Docker daemon",
           kind="accent")
@@ -179,11 +176,11 @@ def fig5_rollout():
           kind="good")
     # timeline
     s.line([(110, 580), (850, 580)], kind="muted", width=2)
-    marks = [(130, "30 Jul 2025", ["self-hosted", "runners up"]),
-             (305, "11 Aug", ["pilot live,", "12 days later"]),
-             (480, "2 Sep", ["old build spec", "deleted"]),
-             (655, "Jan 2026", ["data-science", "service"]),
-             (830, "Apr 2026", ["SaaS backend", "and frontend"])]
+    marks = [(130, "1", ["self-hosted", "runners up"]),
+             (305, "2", ["pilot product", "live"]),
+             (480, "3", ["its old build", "spec deleted"]),
+             (655, "4", ["data-science", "service"]),
+             (830, "5", ["SaaS backend", "and frontend"])]
     for x, date, lines in marks:
         s.dot(x, 580)
         s.text(x, 562, date, size=16, color="#111827", weight=700, anchor="middle")
