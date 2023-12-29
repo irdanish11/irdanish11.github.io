@@ -19,7 +19,8 @@ experience:
     dates: "Oct 2022 – Present"
     summary: >-
       Contract ML and AI platform work for international clients. Built multi-tenant agentic AI
-      platforms on LangGraph and MCP, and made them fast, correct and billable under load. Owned
+      platforms on LangGraph and MCP: tool connectors, knowledge bases, teams of agents, voice
+      agents and per-model billing. Owned
       MLOps, DevOps and cloud platforms on AWS: a SageMaker MLOps platform with bias and drift
       monitoring, a change-aware CI/CD engine adopted by 14 repos and 19 engineers, a versioned
       Terraform module library and keyless SSO/OIDC delivery.
