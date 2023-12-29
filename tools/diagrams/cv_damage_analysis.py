@@ -52,9 +52,9 @@ def fig2_untangle():
             "Before: one umbrella repository pulled the model APIs in as git submodules, alongside a Flask "
             "orchestrator, and releases meant moving submodule pointers. After: five services, each in its own "
             "repository with its own pipeline that builds a Docker image, pushes it to a registry and deploys a "
-            "Helm release to GPU Kubernetes on two regional release lines. Timeline: first service on FastAPI "
-            "in March 2024, submodules removed 17 April 2024, code split into its own repositories January to "
-            "March 2025, last service migrated in April 2025.")
+            "Helm release to GPU Kubernetes on two regional release lines. Order of the moves: first service on "
+            "FastAPI, then submodules removed, then code split into its own repositories, then the last service "
+            "migrated.")
     s.heading(40, 36, "Before · an umbrella repository of git submodules")
     s.box(40, 58, 880, 96, "Umbrella repo (Flask, synchronous)",
           "damage · parts · outline, view, body type and other model APIs · Flask orchestrator\n"
@@ -74,10 +74,10 @@ def fig2_untangle():
 
     # timeline
     s.line([(110, 500), (850, 500)], kind="muted", width=2)
-    marks = [(150, "Mar 2024", ["first service", "on FastAPI"]),
-             (376, "17 Apr 2024", ["submodules removed:", "one plain repository"]),
-             (602, "Jan–Mar 2025", ["code split into", "its own repositories"]),
-             (810, "Apr 2025", ["last service migrated;", "a pipeline per service"])]
+    marks = [(150, "1", ["first service", "on FastAPI"]),
+             (376, "2", ["submodules removed:", "one plain repository"]),
+             (602, "3", ["code split into", "its own repositories"]),
+             (810, "4", ["last service migrated;", "a pipeline per service"])]
     for x, date, lines in marks:
         s.dot(x, 500)
         s.text(x, 482, date, size=16, color=INK, weight=700, anchor="middle")
