@@ -86,6 +86,7 @@ education:
   - degree: "MS Data Science"
     school: "FAST-NUCES, Islamabad"
     dates: "2020 – 2023"
+    note: "Thesis: Spatio-Temporal Scene Graph Generation (defended May 2023). A pose-graph stream (ST-GCN) fused with object features in a transformer for video scene graphs; the thesis reports +6.2 Recall@20 on Action Genome over STTran's published results."
   - degree: "BS Electronics Engineering"
     school: "COMSATS University Islamabad"
     dates: "2015 – 2019"

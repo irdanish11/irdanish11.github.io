@@ -46,6 +46,7 @@
         <span class="entry-title plain">{{ .degree }}, {{ .school }}</span>
         <span class="entry-date">{{ .dates }}</span>
       </div>
+      {{- with .note }}<p class="entry-desc">{{ . }}</p>{{ end }}
     </li>
     {{- end }}
   </ul>
