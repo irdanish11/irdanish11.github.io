@@ -9,7 +9,7 @@ identity: >-
   I take ML and LLM systems from prototype to production and own them: serving, platforms,
   pipelines, cloud, cost and reliability. 7+ years across AWS and Azure, covering computer vision,
   NLP and agentic AI.
-location: "Islamabad, Pakistan · working remotely with teams in Australia and the UK since 2019"
+location: "Islamabad, Pakistan · working remotely with teams in the UK, Australia, the UAE and the US since 2019"
 
 
 experience:
@@ -31,14 +31,14 @@ experience:
       Sole ML engineer for a multi-tenant facilities-management SaaS. Took five NLP products to
       production on AWS SageMaker with weekly automated retraining, including seq2seq autocomplete
       with beam search inside the TensorFlow graph.
-  - org: "QARD (Upwork agency)"
-    title: "Founder & Freelance ML Engineer"
+  - org: "Freelance & QARD (Upwork agency)"
+    title: "Freelance ML Engineer & Founder"
     where: "Remote, part-time"
-    dates: "Sep 2019 – Feb 2023"
+    dates: "Jan 2019 – Feb 2023"
     summary: >-
-      Founded and ran an Upwork AI agency: 55 contracts and a team of up to 7. Personally
-      delivered 53 jobs (42 client reviews) in computer vision, video analytics and edge-to-cloud
-      deployment.
+      Freelanced on Upwork from January 2019, then founded QARD, an Upwork AI agency, in
+      September 2019: 55 contracts and a team of up to 7. Personally delivered 53 jobs (42 client
+      reviews) in computer vision, video analytics and edge-to-cloud deployment.
 
 opensource:
   - name: "djscc-for-wireless-image-transmission"
