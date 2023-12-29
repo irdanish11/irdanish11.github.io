@@ -13,15 +13,16 @@ location: "Islamabad, Pakistan · working remotely with teams in Australia and t
 
 
 experience:
-  - org: "Trilateral Research"
-    title_param: "trilateralTitle"   # value lives in hugo.toml [params]
-    where: "Remote (UK)"
-    dates: "Oct 2022 – Oct 2026"
+  - org: "Independent Consultant"
+    title: "ML & AI Platform Engineer"
+    where: "Remote · International clients"
+    dates: "Oct 2022 – Present"
     summary: >-
-      Owned MLOps, DevOps and cloud platforms for a responsible-AI company's products on AWS:
-      a SageMaker MLOps platform with bias and drift monitoring, a change-aware CI/CD engine
-      adopted by 14 repos and 19 engineers, a versioned Terraform module library and keyless
-      SSO/OIDC delivery.
+      Contract ML and AI platform work for international clients. Built multi-tenant agentic AI
+      platforms on LangGraph and MCP, and made them fast, correct and billable under load. Owned
+      MLOps, DevOps and cloud platforms on AWS: a SageMaker MLOps platform with bias and drift
+      monitoring, a change-aware CI/CD engine adopted by 14 repos and 19 engineers, a versioned
+      Terraform module library and keyless SSO/OIDC delivery.
   - org: "Urbanise"
     title: "Machine Learning Engineer"
     where: "Remote (Australia)"

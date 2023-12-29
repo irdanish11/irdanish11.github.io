@@ -26,9 +26,6 @@ disableKinds = ["taxonomy", "term"]
   ShowRssButtonInSectionTermList = true
   disableSpecial1stPost = true
 
-  # Single place to change the Trilateral job title.
-  trilateralTitle = "Lead MLOps Engineer"
-
   [params.assets]
     favicon = "favicon.svg"
     favicon16x16 = "favicon-16x16.png"
