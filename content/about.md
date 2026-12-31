@@ -4,7 +4,7 @@ description: "Irfan Danish: ML and AI platform engineer who builds machine-learn
 ShowToc: false
 ShowReadingTime: false
 ShowBreadCrumbs: false
-images: ["images/og/about.png"]
+images: ["images/og/about.png?v=2"]
 ---
 
 I'm an ML and AI platform engineer based in Islamabad, Pakistan. For more than seven years I've built machine-learning systems end to end: designing and training the models, getting them into production, and keeping them fast, correct and affordable once they're there. Since 2019 I've done that remotely, with teams in the UK, Australia, the UAE and the US.
