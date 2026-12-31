@@ -17,16 +17,16 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 FONT = "Inter, DejaVu Sans, Arial, sans-serif"
 PHOTO = ROOT / "static" / "images" / "profile.jpg"
 
-# name: (label, heading, lines, show photo)
+# name: (label, heading, lines). Keep lines under ~34 characters so they clear the photo.
 PAGES = {
     "home": ("irfandanish.com", "Irfan Danish",
-             ["AI & MLOps Engineer", "LLM agents and ML platforms", "in production"], True),
+             ["AI & MLOps Engineer", "LLM agents and ML platforms", "in production"]),
     "about": ("About", "Irfan Danish",
-              ["ML and AI platform engineer", "7+ years across AWS and Azure"], True),
+              ["ML and AI platform engineer", "7+ years across AWS and Azure"]),
     "work": ("Irfan Danish · Work", "Case studies",
-             ["LLM agent platforms and MLOps", "Cloud delivery and computer-vision serving"], False),
+             ["LLM agent platforms and MLOps", "Cloud delivery", "Computer-vision serving"]),
     "writing": ("Irfan Danish · Writing", "Engineering notes",
-                ["LLM systems, MLOps and cloud platforms"], False),
+                ["LLM systems and MLOps", "Cloud platforms"]),
 }
 
 
@@ -66,14 +66,15 @@ def og_svg(title, results):
     return "\n".join(parts)
 
 
-def page_svg(label, heading, lines, photo):
+def page_svg(label, heading, lines):
+    size = 76 if len(heading) <= 13 else 64
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
         'width="1200" height="630" viewBox="0 0 1200 630">',
         '<rect width="1200" height="630" fill="#111827"/>',
         '<rect width="16" height="630" fill="#60a5fa"/>',
         f'<text x="80" y="110" font-family="{FONT}" font-size="30" fill="#9ca3af">{html.escape(label)}</text>',
-        f'<text x="80" y="285" font-family="{FONT}" font-size="76" font-weight="700" '
+        f'<text x="80" y="285" font-family="{FONT}" font-size="{size}" font-weight="700" '
         f'fill="#f9fafb">{html.escape(heading)}</text>',
     ]
     y = 365
@@ -81,12 +82,11 @@ def page_svg(label, heading, lines, photo):
         parts.append(f'<text x="80" y="{y}" font-family="{FONT}" font-size="34" fill="#93c5fd">'
                      f'{html.escape(ln)}</text>')
         y += 52
-    if photo:
-        data = base64.b64encode(PHOTO.read_bytes()).decode()
-        parts.append('<clipPath id="c"><circle cx="940" cy="315" r="170"/></clipPath>'
-                     '<image x="770" y="145" width="340" height="340" clip-path="url(#c)" '
-                     f'xlink:href="data:image/jpeg;base64,{data}"/>'
-                     '<circle cx="940" cy="315" r="170" fill="none" stroke="#60a5fa" stroke-width="6"/>')
+    data = base64.b64encode(PHOTO.read_bytes()).decode()
+    parts.append('<clipPath id="c"><circle cx="940" cy="315" r="170"/></clipPath>'
+                 '<image x="770" y="145" width="340" height="340" clip-path="url(#c)" '
+                 f'xlink:href="data:image/jpeg;base64,{data}"/>'
+                 '<circle cx="940" cy="315" r="170" fill="none" stroke="#60a5fa" stroke-width="6"/>')
     if label != "irfandanish.com":
         parts.append(f'<text x="80" y="590" font-family="{FONT}" font-size="26" fill="#6b7280">irfandanish.com</text>')
     parts.append("</svg>")
