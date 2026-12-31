@@ -1,0 +1,13 @@
+{{- /* Home page structured data: describes a person, not an organisation. */ -}}
+{{- $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" site.Title
+  "url" site.Home.Permalink
+  "image" (hugo.Data.profile.photo | absURL)
+  "jobTitle" site.Params.jobTitle
+  "description" site.Params.description
+  "knowsAbout" (complement (slice "AI Engineer") site.Params.keywords)
+  "sameAs" site.Params.schema.sameAs
+}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>

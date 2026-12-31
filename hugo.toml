@@ -16,6 +16,11 @@ disableKinds = ["taxonomy", "term"]
   description = "AI & MLOps Engineer: LLM agents and ML platforms in production."
   keywords = ["AI Engineer", "MLOps", "LLMOps", "LLM agents", "LangGraph", "MCP", "AWS", "Azure", "Terraform"]
   author = "Irfan Danish"
+  # Browser-tab and search title of the home page (layouts/_partials/head.html).
+  homeTitle = "Irfan Danish | AI & MLOps Engineer"
+  jobTitle = "AI & MLOps Engineer"
+  # Share image for the home page and any page without its own.
+  images = ["images/og/home.png"]
   defaultTheme = "auto"
   ShowReadingTime = true
   ShowToc = true
@@ -25,6 +30,15 @@ disableKinds = ["taxonomy", "term"]
   ShowPostNavLinks = true
   ShowRssButtonInSectionTermList = true
   disableSpecial1stPost = true
+
+  # Read by layouts/_partials/schema_person.html and the theme's article schema.
+  [params.schema]
+    publisherType = "Person"
+    sameAs = [
+      "https://github.com/irdanish11",
+      "https://www.linkedin.com/in/irdanish/",
+      "https://irdanish.medium.com/",
+    ]
 
   [params.assets]
     favicon = "favicon.png"
