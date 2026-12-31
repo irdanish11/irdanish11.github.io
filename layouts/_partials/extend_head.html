@@ -1,0 +1,4 @@
+{{- /* Cloudflare Web Analytics: cookieless. Production builds only, so `hugo server` is not counted. */ -}}
+{{- if hugo.IsProduction }}
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4f558b4b4d734ac5ab12160fa05ca28f"}'></script>
+{{- end }}
